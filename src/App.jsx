@@ -47,6 +47,7 @@ const timeline = [
     phase: 'apply',
     when: 'August 2026',
     what: 'Apps open',
+    milestone: { date: '2026-08-01', label: 'Google applications open' },
     title: 'Apply day-one to Google, Meta, Amazon',
     detail: 'Two resume versions ready (SWE + MLE). Submit to Google, Meta, Amazon, Microsoft as portals open. Big 4 AI/ML tracks (EY, Deloitte). Request referrals before applying. 2 LC/day minimum.',
     extras: [
@@ -61,6 +62,7 @@ const timeline = [
     phase: 'apply',
     when: 'September 2026',
     what: 'Wave 2',
+    milestone: { date: '2026-09-01', label: 'Apple / Stripe / Databricks wave 2 opens' },
     title: 'Apple, Stripe, Databricks, banks',
     detail: 'Apple opens (team-by-team). Stripe, Databricks, Snowflake, Anthropic. JPMorgan, Capital One, Goldman ML tracks. Mid-size tech (Spotify, DoorDash, Pinterest). OA prep ramps up.',
     extras: [
@@ -75,6 +77,7 @@ const timeline = [
     phase: 'interview',
     when: 'Oct — Nov 2026',
     what: 'Loops',
+    milestone: { date: '2026-10-01', label: 'OAs and onsites begin' },
     title: 'OAs and onsites',
     detail: 'Phone screens and virtual onsites. Hard mediums and easy hards. interviewing.io paid mocks (worth it for 2–3 sessions). Behavioral drilling. Late-wave apps to Microsoft, smaller fortune 500, startups.',
     extras: [
@@ -117,6 +120,7 @@ const timeline = [
     phase: 'execute',
     when: 'Summer 2027',
     what: 'Convert',
+    milestone: { date: '2027-06-01', label: 'Internship begins' },
     title: 'Ship, scope, network',
     detail: 'Deliver a clear, measurable project. Get coffee with 10+ people across teams. Ask for return offer mid-summer. Strong perf review = full-time pipeline.',
     extras: [
@@ -248,6 +252,568 @@ const interviewCards = [
   },
 ];
 
+const dailyTemplate = [
+  {
+    title: 'Weekday (post-work, 2–3 hrs)',
+    subtitle: 'LC-focused, low cognitive overhead',
+    items: [
+      'Pattern-matching is doable when tired — use this window for it',
+      '2 LC problems (~1 hr)',
+      '1 hr ML reading or system design notes',
+      'Wind down — protect sleep before next workday',
+    ],
+  },
+  {
+    title: 'Weekend (4–6 hrs/day)',
+    subtitle: 'Heavy thinking — Karpathy, papers, projects',
+    items: [
+      'Karpathy video + implementation (~3 hrs)',
+      'Project work or system design deep dive',
+      '2 LC problems',
+      "Once a week: review the week's mistakes",
+    ],
+  },
+];
+
+const dayKeys = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+const dailyTasks = {
+  Mon: { focus: 'LC + ML', when: 'Evening', tasks: [
+    { id: 'lc2', label: '2 LC problems (~1 hr)' },
+    { id: 'ml', label: '1 hr ML reading' },
+  ]},
+  Tue: { focus: 'LC + Sys design', when: 'Evening', tasks: [
+    { id: 'lc2', label: '2 LC problems (~1 hr)' },
+    { id: 'sysd', label: '1 hr system design notes' },
+  ]},
+  Wed: { focus: 'LC + ML', when: 'Evening', tasks: [
+    { id: 'lc2', label: '2 LC problems (~1 hr)' },
+    { id: 'ml', label: '1 hr ML reading' },
+  ]},
+  Thu: { focus: 'LC + Sys design', when: 'Evening', tasks: [
+    { id: 'lc2', label: '2 LC problems (~1 hr)' },
+    { id: 'sysd', label: '1 hr system design notes' },
+  ]},
+  Fri: { focus: 'Review', when: 'Light evening', tasks: [
+    { id: 'lc1', label: '1 LC problem' },
+    { id: 'review', label: "Review week's mistakes" },
+  ]},
+  Sat: { focus: 'Karpathy + LC', when: 'Deep block', tasks: [
+    { id: 'karpathy', label: 'Karpathy video + implementation (~3 hrs)' },
+    { id: 'lc2', label: '2 LC problems' },
+  ]},
+  Sun: { focus: 'Project + LC', when: 'Deep block', tasks: [
+    { id: 'project', label: 'Project work (~3 hrs)' },
+    { id: 'lc2', label: '2 LC problems' },
+  ]},
+};
+
+const phaseHints = {
+  foundation: { ml: 'Karpathy makemore / Chip Huyen review', sysd: 'Skim System Design Primer', project: 'Lane detection polish: README, metrics', karpathy: 'Working through videos 1–4' },
+  project_lc: { ml: 'Karpathy — building GPT', sysd: 'Pick a system design topic', project: 'Ship project #2', karpathy: 'Finish the playlist' },
+  apply: { ml: 'Light ML review', sysd: 'Common system design questions', project: 'Apply to 2 companies today', lc2: '2 LC + 1 OA-style', lc1: '1 LC + apply to 2 companies' },
+  interview: { ml: 'Behavioral story drills', sysd: 'Mock system design interview', project: 'Behavioral rehearsal', lc2: '2 company-tagged LC', lc1: '1 company-tagged LC' },
+  decisions: { ml: 'Light ML', sysd: 'Light review', project: 'Pre-intern prep' },
+};
+
+const phasedFocus = [
+  { phase: 'foundation', when: 'May — June', title: 'Foundation', desc: 'NeetCode 150 + Karpathy videos 1–4. Build the rhythm before stakes go up.' },
+  { phase: 'project_lc', when: 'July', title: 'Project + LC', desc: 'Finish NeetCode 150, ship project #2, start system design.' },
+  { phase: 'apply', when: 'August', title: 'Apply', desc: 'Reduce learning, increase mocks + applications. Two LC/day floor.' },
+  { phase: 'interview', when: 'September — November', title: 'Interview', desc: 'LC tagged by company, behavioral drilling, mock onsites.' },
+];
+
+const resourceShortcuts = [
+  { activity: 'LC problems', name: 'NeetCode roadmap', url: 'https://neetcode.io/roadmap' },
+  { activity: 'ML videos', name: 'Karpathy — Zero to Hero', url: 'https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ' },
+  { activity: 'ML interviews', name: 'Chip Huyen — ML Interviews Book', url: 'https://huyenchip.com/ml-interviews-book/' },
+  { activity: 'System design', name: 'System Design Primer', url: 'https://github.com/donnemartin/system-design-primer' },
+  { activity: 'SQL / pandas', name: 'StrataScratch', url: 'https://www.stratascratch.com/' },
+  { activity: 'Mocks', name: 'Pramp', url: 'https://www.pramp.com/' },
+];
+
+const weeklyIntentions = [
+  { key: 'wi_referrer', label: 'Reached out to 1 referrer' },
+  { key: 'wi_systems', label: '1 new system design topic studied' },
+  { key: 'wi_readme', label: 'Polished one section of project README' },
+  { key: 'wi_review', label: "Reviewed last week's mistakes" },
+];
+
+const karpathyVideos = [
+  { id: 'micrograd', label: 'micrograd' },
+  { id: 'makemore1', label: 'makemore (bigram)' },
+  { id: 'makemore2', label: 'makemore (MLP)' },
+  { id: 'makemore3', label: 'makemore (BatchNorm)' },
+  { id: 'makemore4', label: 'makemore (manual backprop)' },
+  { id: 'makemore5', label: 'makemore (WaveNet)' },
+  { id: 'gpt', label: 'building GPT' },
+  { id: 'tokenizer', label: 'tokenizer' },
+];
+
+const projectStatuses = [
+  { id: 'not_started', label: 'Not started' },
+  { id: 'planning', label: 'Planning' },
+  { id: 'building', label: 'Building' },
+  { id: 'shipped', label: 'Shipped' },
+];
+
+function dateKey(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function dayKeyOf(d) {
+  const n = d.getDay();
+  return n === 0 ? 'Sun' : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][n - 1];
+}
+
+function getPhase(date) {
+  const d = new Date(date);
+  if (d < new Date('2026-07-01')) return 'foundation';
+  if (d < new Date('2026-08-01')) return 'project_lc';
+  if (d < new Date('2026-09-01')) return 'apply';
+  if (d < new Date('2026-12-01')) return 'interview';
+  return 'decisions';
+}
+
+const phaseLabels = {
+  foundation: 'Foundation',
+  project_lc: 'Project + LC',
+  apply: 'Apply',
+  interview: 'Interview',
+  decisions: 'Decisions / Pre-intern',
+};
+
+const phasePillClass = {
+  foundation: 'build',
+  project_lc: 'build',
+  apply: 'apply',
+  interview: 'interview',
+  decisions: 'execute',
+};
+
+function getMondayOfWeek(d) {
+  const m = new Date(d);
+  m.setHours(0, 0, 0, 0);
+  const day = m.getDay();
+  const offset = day === 0 ? -6 : 1 - day;
+  m.setDate(m.getDate() + offset);
+  return m;
+}
+
+function getWeekDates(date = new Date()) {
+  const monday = getMondayOfWeek(date);
+  return Array.from({ length: 7 }, (_, i) => {
+    const dt = new Date(monday);
+    dt.setDate(dt.getDate() + i);
+    return dt;
+  });
+}
+
+function nextMilestone(today = new Date()) {
+  const t = new Date(today);
+  t.setHours(0, 0, 0, 0);
+  const candidates = timeline
+    .filter((e) => e.milestone)
+    .map((e) => ({ date: new Date(e.milestone.date), label: e.milestone.label }))
+    .filter((m) => m.date >= t)
+    .sort((a, b) => a.date - b.date);
+  return candidates[0] || null;
+}
+
+function daysBetween(a, b) {
+  const ms = b.getTime() - a.getTime();
+  return Math.ceil(ms / 86400000);
+}
+
+function readLS(key, fallback = null) {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLS(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {}
+}
+
+function useChecked(key, onActivity) {
+  const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    setChecked(readLS(key) === '1');
+  }, [key]);
+  const toggle = () => {
+    setChecked((prev) => {
+      const next = !prev;
+      writeLS(key, next ? '1' : '0');
+      if (next && onActivity) onActivity();
+      return next;
+    });
+  };
+  return [checked, toggle];
+}
+
+function useCounter(key, initial = 0) {
+  const [value, setValue] = useState(initial);
+  useEffect(() => {
+    const raw = readLS(key);
+    if (raw !== null) {
+      const n = parseInt(raw, 10);
+      if (!Number.isNaN(n)) setValue(n);
+    }
+  }, [key]);
+  const update = (next) => {
+    const clamped = Math.max(0, next);
+    setValue(clamped);
+    writeLS(key, String(clamped));
+  };
+  return [value, update];
+}
+
+function useStringValue(key, initial) {
+  const [value, setValue] = useState(initial);
+  useEffect(() => {
+    const raw = readLS(key);
+    if (raw !== null) setValue(raw);
+  }, [key]);
+  const update = (next) => {
+    setValue(next);
+    writeLS(key, next);
+  };
+  return [value, update];
+}
+
+function getStreakRaw() {
+  const last = readLS('streak_lastDate');
+  const count = parseInt(readLS('streak_count', '0'), 10) || 0;
+  if (!last) return { count: 0, lastDate: null };
+  const today = dateKey(new Date());
+  const diff = daysBetween(new Date(last), new Date(today));
+  if (diff > 1) return { count: 0, lastDate: last };
+  return { count, lastDate: last };
+}
+
+function bumpStreak() {
+  const today = dateKey(new Date());
+  const last = readLS('streak_lastDate');
+  let count = parseInt(readLS('streak_count', '0'), 10) || 0;
+  if (last === today) return count;
+  if (last) {
+    const diff = daysBetween(new Date(last), new Date(today));
+    count = diff === 1 ? count + 1 : 1;
+  } else {
+    count = 1;
+  }
+  writeLS('streak_count', String(count));
+  writeLS('streak_lastDate', today);
+  return count;
+}
+
+function TaskRow({ taskId, dayId, dateK, label, hint, onActivity }) {
+  const key = `task_${dateK}_${dayId}_${taskId}`;
+  const [checked, toggle] = useChecked(key, onActivity);
+  return (
+    <div className="task-row" onClick={toggle}>
+      <input type="checkbox" checked={checked} onChange={toggle} onClick={(e) => e.stopPropagation()} />
+      <div className="task-text">
+        <span className={checked ? 'task-done' : ''}>{label}</span>
+        {hint && <span className="task-hint"> · {hint}</span>}
+      </div>
+    </div>
+  );
+}
+
+function TodayPanel({ today, phase, onActivity }) {
+  const dayId = dayKeyOf(today);
+  const dateK = dateKey(today);
+  const cadence = dailyTasks[dayId];
+  const hints = phaseHints[phase] || {};
+  const tasks = cadence.tasks;
+
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setTick((t) => t + 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const done = tasks.filter((t) => readLS(`task_${dateK}_${dayId}_${t.id}`) === '1').length;
+  void tick;
+
+  const total = tasks.length;
+  const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+  const handleActivity = () => {
+    if (onActivity) onActivity();
+    setTick((t) => t + 1);
+  };
+
+  return (
+    <div className="today-panel">
+      <div className="today-header">
+        <p className="today-focus">{dayId} · {cadence.focus}</p>
+        <p className="today-progress">{done} of {total} done</p>
+      </div>
+      <div className="progress-bar"><div className="progress-fill" style={{ width: `${pct}%` }} /></div>
+      <div className="task-list">
+        {tasks.map((t) => (
+          <TaskRow
+            key={t.id}
+            taskId={t.id}
+            dayId={dayId}
+            dateK={dateK}
+            label={t.label}
+            hint={hints[t.id]}
+            onActivity={handleActivity}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProgressBar({ value, max }) {
+  const pct = max === 0 ? 0 : Math.min(100, Math.round((value / max) * 100));
+  return <div className="progress-bar"><div className="progress-fill" style={{ width: `${pct}%` }} /></div>;
+}
+
+function CounterRow({ label, storageKey, max, step = 1 }) {
+  const [value, setValue] = useCounter(storageKey, 0);
+  return (
+    <div className="counter-row">
+      <div className="counter-label">
+        <span>{label}</span>
+        <span className="counter-value">{value}{max ? ` / ${max}` : ''}</span>
+      </div>
+      {max && <ProgressBar value={value} max={max} />}
+      <div className="counter-controls">
+        <button onClick={() => setValue(value - step)}>−</button>
+        <button onClick={() => setValue(value + step)}>+</button>
+      </div>
+    </div>
+  );
+}
+
+function KarpathyItem({ id, label }) {
+  const [checked, toggle] = useChecked(`karpathy_${id}`);
+  return (
+    <label className="karpathy-item">
+      <input type="checkbox" checked={checked} onChange={toggle} />
+      <span className={checked ? 'task-done' : ''}>{label}</span>
+    </label>
+  );
+}
+
+function KarpathyTracker() {
+  const done = karpathyVideos.filter((v) => readLS(`karpathy_${v.id}`) === '1').length;
+  return (
+    <div className="karpathy-tracker">
+      <div className="counter-label">
+        <span>Karpathy series</span>
+        <span className="counter-value">{done} / {karpathyVideos.length}</span>
+      </div>
+      <div className="karpathy-grid">
+        {karpathyVideos.map((v) => <KarpathyItem key={v.id} id={v.id} label={v.label} />)}
+      </div>
+    </div>
+  );
+}
+
+function ProjectStatus() {
+  const [status, setStatus] = useStringValue('project2_status', 'not_started');
+  return (
+    <div className="counter-row">
+      <div className="counter-label"><span>Project #2</span></div>
+      <div className="status-buttons">
+        {projectStatuses.map((s) => (
+          <button
+            key={s.id}
+            className={status === s.id ? 'status-active' : ''}
+            onClick={() => setStatus(s.id)}
+          >
+            {s.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TrackersDashboard() {
+  return (
+    <div className="trackers">
+      <CounterRow label="LeetCode problems" storageKey="tracker_lc" max={300} />
+      <CounterRow label="Applications sent" storageKey="tracker_apps" max={40} />
+      <CounterRow label="Mock interviews" storageKey="tracker_mocks" />
+      <ProjectStatus />
+      <KarpathyTracker />
+    </div>
+  );
+}
+
+function WeekGrid({ today, phase, onActivity }) {
+  const week = getWeekDates(today);
+  const todayK = dateKey(today);
+  const hints = phaseHints[phase] || {};
+
+  const lastWeek = getWeekDates(new Date(today.getTime() - 7 * 86400000));
+  let lastDone = 0;
+  let lastTotal = 0;
+  lastWeek.forEach((d) => {
+    const dk = dateKey(d);
+    const dayId = dayKeyOf(d);
+    const tasks = dailyTasks[dayId].tasks;
+    lastTotal += tasks.length;
+    tasks.forEach((t) => {
+      if (readLS(`task_${dk}_${dayId}_${t.id}`) === '1') lastDone += 1;
+    });
+  });
+  const lastPct = lastTotal === 0 ? 0 : Math.round((lastDone / lastTotal) * 100);
+
+  return (
+    <>
+      <div className="week-grid-interactive">
+        {week.map((d) => {
+          const dayId = dayKeyOf(d);
+          const dk = dateKey(d);
+          const cadence = dailyTasks[dayId];
+          const isToday = dk === todayK;
+          return (
+            <div className={`day-card${isToday ? ' day-card-today' : ''}`} key={dk}>
+              <p className="day">{dayId}</p>
+              <p className="day-when">{d.getMonth() + 1}/{d.getDate()}</p>
+              <p className="day-focus">{cadence.focus}</p>
+              <div className="day-tasks">
+                {cadence.tasks.map((t) => {
+                  const key = `task_${dk}_${dayId}_${t.id}`;
+                  return <DayTask key={t.id} storageKey={key} label={t.label} hint={hints[t.id]} onActivity={onActivity} />;
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <p className="week-summary">Last week: {lastDone} / {lastTotal} tasks ({lastPct}%)</p>
+    </>
+  );
+}
+
+function DayTask({ storageKey, label, hint, onActivity }) {
+  const [checked, toggle] = useChecked(storageKey, onActivity);
+  return (
+    <label className="day-task">
+      <input type="checkbox" checked={checked} onChange={toggle} />
+      <span className={checked ? 'task-done' : ''}>{label}{hint ? ` · ${hint}` : ''}</span>
+    </label>
+  );
+}
+
+function DailyHeader({ today, phase, streak, milestone }) {
+  const dayId = dayKeyOf(today);
+  const longDate = today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const days = milestone ? daysBetween(today, milestone.date) : null;
+  return (
+    <div className="daily-header">
+      <div className="daily-header-row">
+        <p className="daily-date">{longDate}</p>
+        <span className={`phase-pill ${phasePillClass[phase]}`}>{phaseLabels[phase]} phase</span>
+      </div>
+      <div className="daily-header-row daily-header-meta">
+        {streak > 0 && <span className="streak">🔥 {streak} day streak</span>}
+        {milestone && days !== null && (
+          <span className="countdown">{days} {days === 1 ? 'day' : 'days'} until {milestone.label}</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function DailyPlan() {
+  const [today] = useState(() => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  });
+  const phase = getPhase(today);
+  const milestone = nextMilestone(today);
+  const [streak, setStreak] = useState(0);
+
+  useEffect(() => {
+    setStreak(getStreakRaw().count);
+  }, []);
+
+  const onActivity = () => {
+    const next = bumpStreak();
+    setStreak(next);
+  };
+
+  return (
+    <section id="daily">
+      <h2>Daily plan</h2>
+      <DailyHeader today={today} phase={phase} streak={streak} milestone={milestone} />
+
+      <h3>Today</h3>
+      <TodayPanel today={today} phase={phase} onActivity={onActivity} />
+
+      <h3>Trackers</h3>
+      <TrackersDashboard />
+
+      <div className="callout">
+        <p className="callout-label">Don't discount the day job</p>
+        <p>Your SWE internship is doing more for you than you think — hands-on system design exposure, real codebase familiarity, and behavioral story material all compound. Don't treat 9–5 as time lost from prep.</p>
+      </div>
+
+      <h3>Daily template</h3>
+      <div className="card-grid">
+        {dailyTemplate.map((d, i) => (
+          <div className="card" key={i}>
+            <h4>{d.title}</h4>
+            <p className="card-sub">{d.subtitle}</p>
+            <ul>
+              {d.items.map((item, j) => <li key={j}>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <h3>This week</h3>
+      <p className="pattern-line">~14–18 hrs/week target. Today's column highlighted. Resets each Monday.</p>
+      <WeekGrid today={today} phase={phase} onActivity={onActivity} />
+
+      <h3>Weekly intentions</h3>
+      <p className="checklist-hint">Genuinely-weekly items that don't fit a daily slot.</p>
+      <Checklist items={weeklyIntentions} keyPrefix="weekly_" />
+
+      <h3>Phased focus</h3>
+      <div className="phase-grid">
+        {phasedFocus.map((p, i) => (
+          <div className={`phase-card${p.phase === phase ? ' phase-card-active' : ''}`} key={i}>
+            <p className="phase-when">{p.when}</p>
+            <p className="phase-title">{p.title}</p>
+            <p className="phase-desc">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h3>Resource shortcuts</h3>
+      <div className="resources">
+        {resourceShortcuts.map((r, i) => (
+          <div className="resource" key={i}>
+            <p className="resource-tag">{r.activity}</p>
+            <p className="resource-name">
+              <a href={r.url} target="_blank" rel="noopener noreferrer" className="resource-link">{r.name}</a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function MonthRow({ entry }) {
   return (
     <div className="month">
@@ -269,24 +835,24 @@ function MonthRow({ entry }) {
   );
 }
 
-function Checklist() {
+function Checklist({ items, keyPrefix = 'roadmap_' }) {
   const [checked, setChecked] = useState({});
 
   useEffect(() => {
     const initial = {};
-    checklistItems.forEach(({ key }) => {
+    items.forEach(({ key }) => {
       try {
-        if (localStorage.getItem('roadmap_' + key) === '1') initial[key] = true;
+        if (localStorage.getItem(keyPrefix + key) === '1') initial[key] = true;
       } catch (e) {}
     });
     setChecked(initial);
-  }, []);
+  }, [items, keyPrefix]);
 
   const toggle = (key) => {
     setChecked((prev) => {
       const next = { ...prev, [key]: !prev[key] };
       try {
-        localStorage.setItem('roadmap_' + key, next[key] ? '1' : '0');
+        localStorage.setItem(keyPrefix + key, next[key] ? '1' : '0');
       } catch (e) {}
       return next;
     });
@@ -294,7 +860,7 @@ function Checklist() {
 
   return (
     <div className="checklist">
-      {checklistItems.map(({ key, label }) => (
+      {items.map(({ key, label }) => (
         <div className="check-item" key={key} onClick={() => toggle(key)}>
           <input
             type="checkbox"
@@ -333,6 +899,7 @@ export default function App() {
       </header>
 
       <nav className="toc">
+        <a href="#daily">Daily plan</a>
         <a href="#timeline">Timeline</a>
         <a href="#leetcode">LeetCode plan</a>
         <a href="#companies">Target companies</a>
@@ -340,6 +907,8 @@ export default function App() {
         <a href="#checklist">Pre-application checklist</a>
         <a href="#interviews">Interview prep</a>
       </nav>
+
+      <DailyPlan />
 
       <section id="overview">
         <h2>The numbers</h2>
@@ -454,7 +1023,7 @@ export default function App() {
       <section id="checklist">
         <h2>Pre-application checklist (finish by August 1)</h2>
         <p className="checklist-hint">Boxes save to your browser. Click anywhere on a row to toggle.</p>
-        <Checklist />
+        <Checklist items={checklistItems} />
       </section>
 
       <section id="interviews">
