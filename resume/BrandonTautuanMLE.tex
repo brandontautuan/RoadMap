@@ -1,0 +1,209 @@
+%-------------------------
+% Resume in Latex
+% Author : Brandon Tautuan (MLE Internship)
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Brandon Tautuan} \\ \vspace{1pt}
+    \small (000) 000-0000 $|$ \href{mailto:btau4135@gmail.com}{\underline{btau4135@gmail.com}} $|$
+    \href{https://linkedin.com/in/brandontautuan}{\underline{linkedin.com/in/brandontautuan}} $|$
+    \href{https://github.com/brandontautuan}{\underline{github.com/brandontautuan}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University Name}{City, State}
+      {Bachelor of Science in Computer Science, Minor in Mathematics / Statistics}{Aug. 2023 -- May 2027}
+      \resumeItemListStart
+        \resumeItem{\textbf{GPA:} 3.X / 4.0}
+        \resumeItem{\textbf{Relevant Coursework:} Machine Learning, Deep Learning, Linear Algebra, Probability \& Statistics, Multivariable Calculus, Data Structures \& Algorithms, Convex Optimization, Natural Language Processing}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Machine Learning Research Assistant}{Jan. 2025 -- Present}
+      {University Name -- AI / ML Lab}{City, State}
+      \resumeItemListStart
+        \resumeItem{Train and evaluate \textbf{transformer} models in \textbf{PyTorch} for a sequence classification task on a 1.2M-row biomedical text dataset}
+        \resumeItem{Designed an ablation study comparing LoRA fine-tuning vs.\ full fine-tuning across 4 model sizes; results informed lab's compute-budget guidelines}
+        \resumeItem{Built a reproducible training pipeline with \textbf{Hydra} configs and \textbf{Weights \& Biases} logging, replacing ad hoc shell scripts}
+        \resumeItem{Co-authoring a workshop paper targeting an ML conference; presented internally to a group of 12 researchers}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Machine Learning Engineering Intern}{May 2025 -- Aug. 2025}
+      {Company Name}{City, State}
+      \resumeItemListStart
+        \resumeItem{Productionized a \textbf{gradient-boosted} churn-prediction model in \textbf{Python}, raising AUC from 0.78 to 0.84 vs.\ the existing baseline}
+        \resumeItem{Built feature pipelines on \textbf{Spark} processing 50M+ daily events and registered features in a \textbf{Feast} feature store}
+        \resumeItem{Containerized the model with \textbf{Docker} and deployed via \textbf{FastAPI} on \textbf{AWS SageMaker}, serving 1k+ requests/sec at p95 latency under 60ms}
+        \resumeItem{Added drift monitoring with \textbf{Evidently} and alerting in CloudWatch, catching a label-distribution shift within 24 hours of deploy}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Undergraduate Teaching Assistant -- Intro to Machine Learning}{Sep. 2024 -- Dec. 2024}
+      {University Name}{City, State}
+      \resumeItemListStart
+        \resumeItem{Held weekly office hours and graded assignments on linear/logistic regression, SVMs, decision trees, and neural networks}
+        \resumeItem{Authored a \textbf{Jupyter}-based lab on regularization (L1/L2, early stopping) now reused in the following semester's curriculum}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{MiniGPT -- Transformer From Scratch} $|$ \emph{Python, PyTorch, NumPy, CUDA}}{Mar. 2025}
+          \resumeItemListStart
+            \resumeItem{Implemented a decoder-only transformer (multi-head attention, RoPE, RMSNorm, KV cache) in pure PyTorch and trained on the TinyStories corpus}
+            \resumeItem{Achieved validation perplexity of 4.8 on a 30M-parameter model in $\sim$6 GPU-hours; profiled and reduced training step time by 22\%}
+            \resumeItem{Wrote unit tests verifying attention masks, gradient flow, and tokenizer round-trips against a reference implementation}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{RAG Search over Course Notes} $|$ \emph{Python, LangChain, FAISS, Sentence-Transformers, Streamlit}}{Jan. 2025}
+          \resumeItemListStart
+            \resumeItem{Built a retrieval-augmented question-answering app over 500+ pages of personal lecture notes using semantic chunking and FAISS for vector search}
+            \resumeItem{Compared 3 embedding models (\texttt{bge-small}, \texttt{all-MiniLM}, \texttt{e5-base}) on a 100-question eval set; selected \texttt{e5-base} for +9\% recall@5}
+            \resumeItem{Deployed a Streamlit demo and instrumented latency/quality metrics to a local Postgres database}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Kaggle: Tabular Playground -- Customer Default Prediction} $|$ \emph{Python, scikit-learn, XGBoost, Pandas}}{Oct. 2024}
+          \resumeItemListStart
+            \resumeItem{Engineered 40+ features (target encoding, interaction terms, time-aware aggregations) and tuned an \textbf{XGBoost} ensemble with \textbf{Optuna}}
+            \resumeItem{Finished in the \textbf{top 8\%} of 1,800+ teams; wrote up methodology in a public Kaggle notebook with reproducible results}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{CNN Image Classifier -- CIFAR-10} $|$ \emph{Python, PyTorch, Albumentations}}{Aug. 2024}
+          \resumeItemListStart
+            \resumeItem{Trained a ResNet-18 from scratch with mixup and cosine LR scheduling, reaching 94.1\% test accuracy on CIFAR-10}
+            \resumeItem{Visualized learned filters and Grad-CAM saliency maps to qualitatively diagnose misclassifications}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, C++, SQL, Java, Bash, R} \\
+     \textbf{ML / Data}{: PyTorch, TensorFlow, scikit-learn, XGBoost, Hugging Face Transformers, NumPy, Pandas, SciPy, Matplotlib, Jupyter} \\
+     \textbf{ML Infrastructure}{: Docker, AWS (SageMaker, S3, EC2), GCP (Vertex AI), Spark, Airflow, MLflow, Weights \& Biases, FastAPI, Triton} \\
+     \textbf{Concepts}{: Supervised \& Unsupervised Learning, Deep Learning, Transformers / LLMs, NLP, Computer Vision, Statistics \& Probability, Linear Algebra, Optimization, A/B Testing, MLOps}
+    }}
+ \end{itemize}
+
+
+%-----------PUBLICATIONS / AWARDS-----------
+\section{Awards \& Activities}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Member -- AI / ML Student Club}{2023 -- Present}
+      {University Name}{City, State}
+      \resumeItemListStart
+        \resumeItem{Lead biweekly paper-reading group covering recent NLP and deep learning research; presented 4 papers to date}
+        \resumeItem{Kaggle Competitions Expert (2 silver medals); finalist in University Hackathon AI Track (2024)}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-------------------------------------------
+\end{document}
