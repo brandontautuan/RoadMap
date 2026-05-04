@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWE + MLE Recruiting Roadmap</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1a1a1a;
+    --ink-2: #555555;
+    --ink-3: #888888;
+    --line: rgba(0, 0, 0, 0.08);
+    --line-2: rgba(0, 0, 0, 0.15);
+    --accent: #c45a2c;
+    --build: #ede9fe;
+    --build-ink: #4c1d95;
+    --apply: #fef3c7;
+    --apply-ink: #78350f;
+    --interview: #d1fae5;
+    --interview-ink: #064e3b;
+    --execute: #e5e7eb;
+    --execute-ink: #1f2937;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --surface: #232323;
+      --ink: #f0eee8;
+      --ink-2: #b0aea8;
+      --ink-3: #88857e;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.15);
+      --accent: #e4845a;
+      --build: #2e1065;
+      --build-ink: #ddd6fe;
+      --apply: #422006;
+      --apply-ink: #fde68a;
+      --interview: #064e3b;
+      --interview-ink: #a7f3d0;
+      --execute: #374151;
+      --execute-ink: #e5e7eb;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0 0 0.75rem;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--ink-2);
+    margin: 0 0 1.5rem;
+    max-width: 640px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 13px;
+    color: var(--ink-3);
+    flex-wrap: wrap;
+  }
+
+  .meta span strong {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  /* Navigation */
+  nav.toc {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.toc::-webkit-scrollbar { display: none; }
+
+  nav.toc a {
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  nav.toc a:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 80px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.3px;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  p { margin: 0 0 1rem; }
+
+  /* Stats grid */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink-3);
+    margin: 0 0 4px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: -0.3px;
+  }
+
+  /* Phase legend */
+  .legend {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .month {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .month-label {
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .month-label .when {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 2px;
+    opacity: 0.85;
+  }
+
+  .month-label .what {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .month-label.build { background: var(--build); color: var(--build-ink); }
+  .month-label.apply { background: var(--apply); color: var(--apply-ink); }
+  .month-label.interview { background: var(--interview); color: var(--interview-ink); }
+  .month-label.execute { background: var(--execute); color: var(--execute-ink); }
+
+  .month-content {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .month-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 6px;
+  }
+
+  .month-detail {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  details.month-extra {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+
+  details.month-extra summary {
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  details.month-extra summary::-webkit-details-marker { display: none; }
+
+  details.month-extra summary::before {
+    content: "+ ";
+    font-weight: 500;
+  }
+
+  details.month-extra[open] summary::before {
+    content: "− ";
+  }
+
+  details.month-extra ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  details.month-extra li { margin-bottom: 4px; }
+
+  /* Cards grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 1.5rem 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  .card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  .card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .card li { margin-bottom: 4px; }
+
+  /* Company tier */
+  .tier {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+
+  .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .tier-tag {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--build);
+    color: var(--build-ink);
+  }
+
+  .tier-tag.t2 { background: var(--apply); color: var(--apply-ink); }
+  .tier-tag.t3 { background: var(--interview); color: var(--interview-ink); }
+  .tier-tag.t4 { background: var(--execute); color: var(--execute-ink); }
+
+  .tier-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .tier-companies {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  /* Resource list */
+  .resources {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .resource {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .resource-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 2px;
+  }
+
+  .resource-desc {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .resource-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  /* Checklist */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-item input[type="checkbox"] {
+    margin-top: 4px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-item label {
+    font-size: 13.5px;
+    cursor: pointer;
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  .check-item input:checked + label {
+    color: var(--ink-3);
+    text-decoration: line-through;
+  }
+
+  /* Callout */
+  .callout {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 1.5rem 0;
+  }
+
+  .callout-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+
+  .callout p {
+    font-size: 13.5px;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-3);
+    text-align: center;
+  }
+
+  /* Mobile */
+  @media (max-width: 700px) {
+    .container { padding: 2rem 1rem 4rem; }
+    h1 { font-size: 28px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .month { grid-template-columns: 90px 1fr; gap: 10px; }
+    .card-grid, .resources { grid-template-columns: 1fr; }
+    nav.toc { gap: 1rem; }
+  }
+
+  /* Print */
+  @media print {
+    nav.toc { display: none; }
+    body { background: white; color: black; }
+    .month-content, .card, .tier, .resource, .checklist, .callout, .stat { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <p class="eyebrow">Personal roadmap · sophomore year</p>
+  <h1>SWE + MLE recruiting roadmap</h1>
+  <p class="subtitle">From May 2026 through summer 2027 internship. Targets: FAANG SWE (especially Apple, Google) and name-brand MLE. Built around the lane-detection vision project as the lead portfolio piece.</p>
+  <div class="meta">
+    <span><strong>Window:</strong> May 2026 — Aug 2027</span>
+    <span><strong>Critical phase:</strong> Aug — Nov 2026</span>
+    <span><strong>Last updated:</strong> May 3, 2026</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#timeline">Timeline</a>
+  <a href="#leetcode">LeetCode plan</a>
+  <a href="#projects">Projects</a>
+  <a href="#companies">Target companies</a>
+  <a href="#resources">Resources</a>
+  <a href="#checklist">Pre-application checklist</a>
+  <a href="#interviews">Interview prep</a>
+</nav>
+
+<section id="overview">
+  <h2>The numbers</h2>
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-label">LeetCode goal</p>
+      <p class="stat-value">300+</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Apps to send</p>
+      <p class="stat-value">40+</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Strong projects</p>
+      <p class="stat-value">2</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">STAR stories</p>
+      <p class="stat-value">8</p>
+    </div>
+  </div>
+  <div class="callout">
+    <p class="callout-label">Critical path</p>
+    <p>The single highest-leverage thing between now and August is consistent LeetCode. Everything else compounds — the LC grind is the floor.</p>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2>Month-by-month timeline</h2>
+  <div class="legend">
+    <span class="legend-item"><span class="swatch" style="background: #ede9fe;"></span>Build</span>
+    <span class="legend-item"><span class="swatch" style="background: #fef3c7;"></span>Apply</span>
+    <span class="legend-item"><span class="swatch" style="background: #d1fae5;"></span>Interview</span>
+    <span class="legend-item"><span class="swatch" style="background: #e5e7eb;"></span>Execute</span>
+  </div>
+
+  <div class="timeline">
+
+    <div class="month">
+      <div class="month-label build">
+        <p class="when">May 2026</p>
+        <p class="what">Foundation</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">Set up the engine</p>
+        <p class="month-detail">NeetCode 150 (problems 1–40). Resume rewrite in impact format. Polish lane-detection README with metrics, demo GIF, and failure modes. Start STAR story doc.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>Set up LC account, premium optional until August</li>
+            <li>Resume reviewed by 2+ senior engineers / r/cscareerquestions</li>
+            <li>Lane-detection project: add IoU eval on held-out set, write 200-word README, embed demo GIF</li>
+            <li>Brainstorm raw STAR material: pick 8–10 stories from your 2 YoE</li>
+            <li>Patterns to cover: arrays/hashing, two pointers, sliding window</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="month">
+      <div class="month-label build">
+        <p class="when">June 2026</p>
+        <p class="what">Patterns</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">Build pattern fluency</p>
+        <p class="month-detail">NeetCode 150 (41–100). Karpathy "Zero to Hero" videos 1–4. ML fundamentals review using Chip Huyen's interview book. Identify 2 referrers per top company on LinkedIn.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>Patterns: stack, binary search, linked list, trees, tries</li>
+            <li>Karpathy: micrograd → makemore → bigram → MLP</li>
+            <li>ML topics: bias-variance, regularization, gradient descent, common algos</li>
+            <li>LinkedIn outreach: warm connections first (alumni, friends' siblings), don't spray-and-pray</li>
+            <li>Build company tracker spreadsheet (deadlines, status, referrals)</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="month">
+      <div class="month-label build">
+        <p class="when">July 2026</p>
+        <p class="what">Project + LC</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">Ship project #2</p>
+        <p class="month-detail">Finish NeetCode 150. Start NeetCode 250. Build second project (nanoGPT reproduction or systems-flavored). SQL + pandas drills. First mock interviews on Pramp.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>Patterns: heap, backtracking, graphs (BFS/DFS), 1D DP</li>
+            <li>Project #2 options: nanoGPT reproduction, distributed KV store, query optimizer, fine-tuned LLM for specific task</li>
+            <li>SQL: StrataScratch + DataLemur, focus on window functions and CTEs</li>
+            <li>Pandas: groupby, merge, pivot, time series resampling</li>
+            <li>Pramp: 4–6 mocks. Expect to bomb the first 2.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="month">
+      <div class="month-label apply">
+        <p class="when">August 2026</p>
+        <p class="what">Apps open</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">Apply day-one to Google, Meta, Amazon</p>
+        <p class="month-detail">Two resume versions ready (SWE + MLE). Submit to Google, Meta, Amazon, Microsoft as portals open. Big 4 AI/ML tracks (EY, Deloitte). Request referrals before applying. 2 LC/day minimum.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>Patterns: 2D DP, greedy, intervals, bit manipulation</li>
+            <li>Refresh referrers — many will know about openings before public posting</li>
+            <li>Apply within 48 hours of posting; FAANG fills intern reqs fast</li>
+            <li>Track every application, OA, response in your spreadsheet</li>
+            <li>Continue Karpathy series, finish if not already done</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="month">
+      <div class="month-label apply">
+        <p class="when">September 2026</p>
+        <p class="what">Wave 2</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">Apple, Stripe, Databricks, banks</p>
+        <p class="month-detail">Apple opens (team-by-team). Stripe, Databricks, Snowflake, Anthropic. JPMorgan, Capital One, Goldman ML tracks. Mid-size tech (Spotify, DoorDash, Pinterest). OA prep ramps up.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>Apple: target specific teams via LinkedIn outreach, not just generic SWE pool</li>
+            <li>OAs: Karat-style timed assessments — practice Codility and HackerRank style</li>
+            <li>Banks recruit early — JPM Sophomore programs often close in October</li>
+            <li>Anthropic and OpenAI: high bar but worth the application; expect ML focus</li>
+            <li>First phone screens may start landing — keep behavioral sharp</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="month">
+      <div class="month-label interview">
+        <p class="when">Oct — Nov 2026</p>
+        <p class="what">Loops</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">OAs and onsites</p>
+        <p class="month-detail">Phone screens and virtual onsites. Hard mediums and easy hards. interviewing.io paid mocks (worth it for 2–3 sessions). Behavioral drilling. Late-wave apps to Microsoft, smaller fortune 500, startups.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>2–3 paid mocks with FAANG engineers before first onsite</li>
+            <li>Behavioral: rehearse all 8 STAR stories aloud, time to 90 sec each</li>
+            <li>Amazon: drill the 16 Leadership Principles with story map</li>
+            <li>Meta: LC Premium "Facebook tagged, last 6 months" — heavy ROI</li>
+            <li>Save energy: don't schedule 3 onsites in one week</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="month">
+      <div class="month-label interview">
+        <p class="when">Dec 2026 — Feb 2027</p>
+        <p class="what">Decisions</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">Offers and team match</p>
+        <p class="month-detail">Google team matching. Apple team interviews. Compare offers. Late-cycle apps if needed (March is last call). Continue LC in case of late opportunities or full-time spillover.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>Google team match: be selective — team matters more than the brand</li>
+            <li>Apple: hiring manager fit can swing the loop more than at Google</li>
+            <li>Negotiate intern offers — even small bumps signal you take this seriously</li>
+            <li>Don't accept too fast if multiple loops still pending</li>
+            <li>Backup wave: Salesforce, Adobe, Oracle, Cisco, smaller startups</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="month">
+      <div class="month-label execute">
+        <p class="when">Mar — May 2027</p>
+        <p class="what">Pre-intern</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">Skill up for the role</p>
+        <p class="month-detail">Learn the team's stack before day one. Read internal-style docs. For ML role: brush up on PyTorch and training infra. Network with future teammates over coffee chats.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>Ask onboarding contact for pre-reads or codebase context</li>
+            <li>Brush up on the team's primary language if it's new to you</li>
+            <li>If MLE: PyTorch + Hugging Face + basic distributed training concepts</li>
+            <li>Continue light LC (full-time recruiting starts July of intern summer)</li>
+            <li>Take some downtime — burnout going into the internship hurts conversion</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="month">
+      <div class="month-label execute">
+        <p class="when">Summer 2027</p>
+        <p class="what">Convert</p>
+      </div>
+      <div class="month-content">
+        <p class="month-title">Ship, scope, network</p>
+        <p class="month-detail">Deliver a clear, measurable project. Get coffee with 10+ people across teams. Ask for return offer mid-summer. Strong perf review = full-time pipeline.</p>
+        <details class="month-extra">
+          <summary>Detail</summary>
+          <ul>
+            <li>Week 1: clarify project scope and success criteria with manager — write it down</li>
+            <li>Mid-summer check-in: explicitly ask "what would make this internship a strong return offer?"</li>
+            <li>Coffee chats: 2/week, especially senior engineers and adjacent teams</li>
+            <li>Document your work as you go — final presentation matters</li>
+            <li>Apply for full-time / next-summer reqs in parallel as backup</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="leetcode">
+  <h2>LeetCode plan</h2>
+  <p>Goal: 300+ problems by August, with patterns internalized — not just solved-and-forgotten. Cadence: 2 problems/day weekdays, 4–5 on weekends.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Phase 1 — May to July</h4>
+      <ul>
+        <li>NeetCode 150 (free roadmap)</li>
+        <li>Pattern-by-pattern, not random</li>
+        <li>Time-box hard problems to 45 min</li>
+        <li>Re-solve missed problems 3 days later</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Phase 2 — August onward</h4>
+      <ul>
+        <li>NeetCode 250 for breadth</li>
+        <li>LC Premium for company-tagged questions</li>
+        <li>Meta tagged "last 6 months" before any Meta loop</li>
+        <li>Mocks on Pramp + interviewing.io</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Pattern order (do in batches)</h3>
+  <p style="font-size: 13px; color: var(--ink-2);">arrays/hashing → two pointers → sliding window → stack → binary search → linked list → trees → tries → heap → backtracking → graphs (BFS/DFS) → 1D DP → 2D DP → greedy → intervals → bit manipulation</p>
+</section>
+
+<section id="projects">
+  <h2>Portfolio projects</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Project #1 — lane detection (existing)</h4>
+      <ul>
+        <li>Add quantitative metrics (IoU, F1)</li>
+        <li>Document architecture choice (U-Net + ResNet backbone)</li>
+        <li>Show failure modes (night, rain, curves)</li>
+        <li>Include latency/FPS numbers</li>
+        <li>Demo GIF in README</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Project #2 — pick one (build by July)</h4>
+      <ul>
+        <li>nanoGPT reproduction with own twist</li>
+        <li>Distributed KV store in Go/Rust</li>
+        <li>Fine-tuned small LLM for niche task</li>
+        <li>Real-time inference service with monitoring</li>
+        <li>Compiler / interpreter for toy language</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Resume bullet template</h3>
+  <p style="font-size: 13.5px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-family: ui-monospace, monospace; line-height: 1.6;">Built real-time lane detection model (U-Net + ResNet34 backbone) for driving coach app. Trained on 10k labeled frames, achieved 0.81 IoU on held-out test set. Optimized inference to 22 FPS on consumer GPU via ONNX export and FP16 quantization.</p>
+</section>
+
+<section id="companies">
+  <h2>Target companies (40+ apps)</h2>
+
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-tag">Tier 1 — primary</span>
+      <p class="tier-title">Top FAANG, apply day-one</p>
+    </div>
+    <p class="tier-companies">Google, Apple, Meta, Microsoft, Amazon, Anthropic, OpenAI</p>
+  </div>
+
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-tag t2">Tier 2 — strong brands</span>
+      <p class="tier-title">High-prestige, real engineering</p>
+    </div>
+    <p class="tier-companies">Stripe, Databricks, Snowflake, Nvidia, Scale AI, Hugging Face, Figma, Notion, Airbnb, Uber</p>
+  </div>
+
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-tag t3">Tier 3 — MLE-friendly</span>
+      <p class="tier-title">Sophomore MLE/DS-intern realistic</p>
+    </div>
+    <p class="tier-companies">Spotify, DoorDash, Pinterest, Instacart, Roblox, JPMorgan, Capital One, Goldman Sachs, Two Sigma, Jane Street</p>
+  </div>
+
+  <div class="tier">
+    <div class="tier-header">
+      <span class="tier-tag t4">Tier 4 — broaden the funnel</span>
+      <p class="tier-title">Solid name, easier yield</p>
+    </div>
+    <p class="tier-companies">Salesforce, Adobe, Oracle, Cisco, IBM, EY, Deloitte, PwC, KPMG, Accenture (AI tracks), Bloomberg</p>
+  </div>
+</section>
+
+<section id="resources">
+  <h2>Resources</h2>
+
+  <h3>YouTube</h3>
+  <div class="resources">
+    <div class="resource">
+      <p class="resource-tag">LeetCode</p>
+      <p class="resource-name">NeetCode</p>
+      <p class="resource-desc">Best LC explanations on the internet. Use roadmap on neetcode.io.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">ML</p>
+      <p class="resource-name">Andrej Karpathy — Zero to Hero</p>
+      <p class="resource-desc">Build neural nets from scratch. Non-negotiable for any MLE prep.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">ML</p>
+      <p class="resource-name">3Blue1Brown</p>
+      <p class="resource-desc">Linear algebra and neural net intuition through animation.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">ML</p>
+      <p class="resource-name">Umar Jamil</p>
+      <p class="resource-desc">Implements papers from scratch (LLaMA, Stable Diffusion).</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">ML</p>
+      <p class="resource-name">Yannic Kilcher</p>
+      <p class="resource-desc">Paper walkthroughs to stay current with research.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">Career</p>
+      <p class="resource-name">Clément Mihailescu</p>
+      <p class="resource-desc">AlgoExpert founder — career strategy, less filler than most.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">Systems</p>
+      <p class="resource-name">Jon Gjengset</p>
+      <p class="resource-desc">Rust + systems thinking, great for low-level instincts.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">CP</p>
+      <p class="resource-name">Rachit Jain</p>
+      <p class="resource-desc">Sharper for harder LC problems and competitive programming.</p>
+    </div>
+  </div>
+
+  <h3>Books / sites</h3>
+  <div class="resources">
+    <div class="resource">
+      <p class="resource-tag">Free PDF</p>
+      <p class="resource-name">Chip Huyen — ML Interviews Book</p>
+      <p class="resource-desc">Standard MLE prep. Read before any ML interview.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">Free PDF</p>
+      <p class="resource-name">ISLR (Intro to Statistical Learning)</p>
+      <p class="resource-desc">Foundational ML reference. Skim, don't read cover-to-cover.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">Practice</p>
+      <p class="resource-name">Pramp</p>
+      <p class="resource-desc">Free peer-to-peer mock interviews.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">Practice (paid)</p>
+      <p class="resource-name">interviewing.io</p>
+      <p class="resource-desc">Mocks with actual FAANG engineers. 2–3 sessions worth it.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">SQL/DS</p>
+      <p class="resource-name">StrataScratch + DataLemur</p>
+      <p class="resource-desc">SQL and pandas drills for MLE/DS coding rounds.</p>
+    </div>
+    <div class="resource">
+      <p class="resource-tag">Reference</p>
+      <p class="resource-name">System Design Primer (GitHub)</p>
+      <p class="resource-desc">Free system design overview — light reading for late prep.</p>
+    </div>
+  </div>
+</section>
+
+<section id="checklist">
+  <h2>Pre-application checklist (finish by August 1)</h2>
+  <p style="font-size: 13px; color: var(--ink-3);">Boxes save to your browser. Click anywhere on a row to toggle.</p>
+  <div class="checklist">
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c1" data-key="c1">
+      <label for="c1">Resume rewritten in impact format, reviewed by 2+ senior engineers</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c2" data-key="c2">
+      <label for="c2">Two resume versions: SWE-flavored and MLE-flavored</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c3" data-key="c3">
+      <label for="c3">Lane detection project: README with metrics, demo GIF, failure cases</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c4" data-key="c4">
+      <label for="c4">Project #2 shipped with writeup</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c5" data-key="c5">
+      <label for="c5">200+ LeetCode problems solved, mostly mediums comfortable</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c6" data-key="c6">
+      <label for="c6">8 STAR stories drafted and rehearsed aloud</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c7" data-key="c7">
+      <label for="c7">Company tracker spreadsheet with 40+ targets and deadlines</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c8" data-key="c8">
+      <label for="c8">Identified 1–2 potential referrers per tier-1 company</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c9" data-key="c9">
+      <label for="c9">LinkedIn polished — projects, skills, recent experience</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c10" data-key="c10">
+      <label for="c10">GitHub cleaned — pinned repos are the strong projects, READMEs polished</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c11" data-key="c11">
+      <label for="c11">3+ Pramp mocks completed</label>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <input type="checkbox" id="c12" data-key="c12">
+      <label for="c12">Karpathy "Zero to Hero" series complete</label>
+    </div>
+  </div>
+</section>
+
+<section id="interviews">
+  <h2>Interview prep notes by company</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Google</h4>
+      <ul>
+        <li>Heavy algorithms, loves graphs and DP</li>
+        <li>2 phone screens → virtual onsite (4–5 rounds)</li>
+        <li>Team matching after offer</li>
+        <li>Apply early (Aug)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Apple</h4>
+      <ul>
+        <li>Team-by-team, bar varies</li>
+        <li>Some teams systems-heavy, others classic LC</li>
+        <li>Hiring manager fit matters more than at Google</li>
+        <li>Network into specific teams via LinkedIn</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Meta</h4>
+      <ul>
+        <li>Fast process, very LC-heavy</li>
+        <li>Specific known question pool</li>
+        <li>LC tagged "Facebook last 6 months" is gold</li>
+        <li>Behavioral grew in importance recently</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Amazon</h4>
+      <ul>
+        <li>Easier technical bar, harder behavioral</li>
+        <li>Leadership Principles are everything</li>
+        <li>Map all 8 STAR stories to LPs</li>
+        <li>Often the fastest offer turnaround</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Microsoft</h4>
+      <ul>
+        <li>Most reasonable interview process of FAANG</li>
+        <li>Practical questions, less trick-puzzle</li>
+        <li>Good fallback that isn't actually a fallback</li>
+        <li>STCO program for sophomores specifically</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>MLE roles (broad)</h4>
+      <ul>
+        <li>ML fundamentals: bias-variance, regularization, gradients</li>
+        <li>Applied stats: A/B testing, hypothesis tests</li>
+        <li>Coding round usually easier than FAANG SWE</li>
+        <li>Often a take-home or case study</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built for sophomore year recruiting · keep this as a reference, update as you go</p>
+</footer>
+
+</div>
+
+<script>
+  // Persist checklist state to localStorage
+  function toggleCheck(row) {
+    if (event.target.tagName === 'INPUT' || event.target.tagName === 'LABEL') return;
+    const cb = row.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    saveCheck(cb);
+  }
+
+  function saveCheck(cb) {
+    try {
+      localStorage.setItem('roadmap_' + cb.dataset.key, cb.checked ? '1' : '0');
+    } catch (e) {}
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('input[type="checkbox"][data-key]').forEach(cb => {
+      try {
+        const saved = localStorage.getItem('roadmap_' + cb.dataset.key);
+        if (saved === '1') cb.checked = true;
+      } catch (e) {}
+      cb.addEventListener('change', () => saveCheck(cb));
+    });
+  });
+</script>
+
+</body>
+</html>
